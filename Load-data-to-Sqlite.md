@@ -6,5 +6,8 @@
 ## 6. initialize db when app is started first time 
 https://github.com/jgilfelt/android-sqlite-asset-helper
 
+### add dependencies
+to build.gradle file, in 'app' level, not top-level.
+    compile 'com.readystatesoftware.sqliteasset:sqliteassethelper:+'
 
 
