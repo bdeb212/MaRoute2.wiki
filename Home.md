@@ -11,7 +11,7 @@ Liste des lignes des autobus
 
 | Attribut | Type de données | Contrainte | Commentaires | 4:0 |
 | --- | --- | --- | --- | --- |
-| route_id| number(3) | 2:2 | Numéro de ligne  | 4:2 |
+| route_id| varchar2(3) | 2:2 | Numéro de ligne  | 4:2 |
 | route_name | varchar2(50) | 2:3 | nom | 4:3 |
 
 
