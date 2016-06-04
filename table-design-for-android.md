@@ -73,3 +73,16 @@ service_id = '16M_S'
 | service_id| varchar(10) | 2:7 | 3:7 | 4:7 |
 
     create table stop_times( route_id text, direction_id text, stop_code text, stop_sequence integer, arrival_time text, service_id text);
+
+
+drop table routes;
+drop table route_directions;
+drop table stops;
+drop table route_stops;
+drop table stop_times;
+create table routes (route_id integer,route_name text);
+create table route_directions(route_id text, direction_id text, trip_headsign text);
+create table stops( stop_code text, stop_name text);
+create table route_stops( route_id text, direction_id text, stop_code text, stop_sequence integer);
+create table stop_times( route_id text, direction_id text, stop_code text, stop_sequence integer, arrival_time text, service_id text);
+
