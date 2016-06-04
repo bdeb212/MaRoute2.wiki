@@ -68,6 +68,8 @@ service_id = '16M_S'
 
 v2 create tables and load data:
 
+by DB browser for Sqlite
+
 ```
 
 drop table routes;
