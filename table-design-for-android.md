@@ -90,7 +90,7 @@ create table stop_times( route_id text, direction_id text, stop_code text,servic
 
 v2
 
-`
+```
 
 drop table routes;
 drop table route_directions;
@@ -137,4 +137,4 @@ CREATE TABLE `route_directions` (
 );
 COMMIT;
 
-`
+```
