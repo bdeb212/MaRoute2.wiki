@@ -16,8 +16,6 @@ Liste des lignes des autobus
 | route_name | varchar2(50) | 2:3 | nom | 4:3 |
 
 
-    create table routes (route_id integer,route_name text);
-
 
 
 ### route_directions
@@ -29,7 +27,7 @@ Liste des lignes des autobus
 | direction_id | varchar(1)| 2:3 | 3:3 | 4:3 |
 | trip_headsign | varchar2(50)| Destination du voyage | 3:4 | 4:4 |
 
-    create table route_directions(route_id text, direction_id text, trip_headsign text);
+
 
 ### stops
 Liste des arrêts d’autobus
@@ -41,7 +39,6 @@ Liste des arrêts d’autobus
 | stop_name| varchar2(50) | 2:4 | Description de l’arrêt | 4:4 |
 
 
-    create table stops( stop_code text, stop_name text);
 
 
 ### route_stops	
@@ -54,9 +51,6 @@ Liste des arrêts d’autobus
 | direction_id | varchar2(1) | 2:3 | direction 0,1 | 4:3 |
 | stop_code | varchar2(5) | 2:4 | Numéro de l’arrêt | 4:4 |
 | stop_sequence | number(3) | 2:5 | Séquence de l’arrêt | 4:5 |
-
-    create table route_stops( route_id text, direction_id text, stop_code text, stop_sequence integer);
-
 
 
 
@@ -72,25 +66,7 @@ service_id = '16M_S'
 | arrival_time | varchar(10) | 2:6 | 3:6 | 4:6 |
 | service_id| varchar(10) | 2:7 | 3:7 | 4:7 |
 
-    create table stop_times( route_id text, direction_id text, stop_code text, stop_sequence integer, arrival_time text, service_id text);
-
-
-v1 create tables:
-```
-drop table routes;
-drop table route_directions;
-drop table stops;
-drop table route_stops;
-drop table stop_times;
-create table routes (route_id integer,route_name text);
-create table route_directions(route_id text, direction_id text, trip_headsign text);
-create table stops( stop_code text, stop_name text);
-create table route_stops( route_id text, direction_id text, stop_code text, stop_sequence integer);
-create table stop_times( route_id text, direction_id text, stop_code text,service_id text, arrival_time text,stop_sequence integer );
-```
-
-
-v2 create tables:
+v2 create tables and load data:
 
 ```
 
@@ -136,7 +112,15 @@ CREATE TABLE `route_directions` (
 	`trip_headsign`	TEXT NOT NULL UNIQUE,
 	PRIMARY KEY(route_id,direction_id),
 	FOREIGN KEY(`route_id`) REFERENCES routes(route_id)
-);
+) WITHOUT ROWID;
 COMMIT;
 
+
+
+.separator ","
+.import routes.txt routes
+.import route_directions.txt route_directions
+.import stops.txt stops
+.import route_stops.txt route_stops
+.import stop_times.txt stop_times
 ```
