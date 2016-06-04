@@ -1,4 +1,4 @@
-# table design
+# table design (android version)
 
 
 table list
@@ -10,7 +10,7 @@ table list
 Liste des lignes des autobus 
 
 | Attribut | Type de données | Contrainte | Commentaires | 4:0 |
-| -- | -- | -- | -- | -- |
+| --- | --- | --- | --- | --- |
 | route_id| number(3) | 2:2 | Numéro de ligne  | 4:2 |
 | route_name | varchar2(50) | 2:3 | nom | 4:3 |
 
@@ -21,7 +21,7 @@ Liste des lignes des autobus
 
 
 | Attribut | Type de données | Contrainte | Commentaires | 4:0 |
-| -- | -- | -- | -- | -- |
+| --- | --- | --- | --- | --- |
 | route_id | varchar(3) | 2:2 | 3:2 | 4:2 |
 | direction | varchar(1)| 2:3 | 3:3 | 4:3 |
 | trip_headsign | varchar2(50)| Destination du voyage | 3:4 | 4:4 |
@@ -33,7 +33,7 @@ Liste des arrêts d’autobus
 
 
 | Attribut | Type de données | Contrainte | Commentaires | 4:0 |
-| -- | -- | -- | -- | -- |
+| --- | --- | --- | --- | --- |
 | stop_id | varchar2(8)| 2:2 | Identificateur STM de l’arrêt | 4:2 |
 | stop_code | varchar2(5) | 2:3 | Numéro de l’arrêt | 4:3 |
 | stop_name| varchar2(50) | 2:4 | Description de l’arrêt | 4:4 |
@@ -52,7 +52,7 @@ Liste des arrêts d’autobus
 		
 
 | Attribut | Type de données | Contrainte | Commentaires | 4:0 |
-| -- | -- | -- | -- | -- |
+| --- | --- | --- | --- | --- |
 | route_id | varchar2(3) | 2:2 | Numéro de ligne | 4:2 |
 | direction_id | varchar2(1) | 2:3 | direction 0,1 | 4:3 |
 | stop_code | varchar2(5) | 2:4 | Numéro de l’arrêt | 4:4 |
@@ -73,7 +73,7 @@ stop_sequence number(3));
 service_id = '16M_S'
 
 | Attribut | Type de données | Contrainte | Commentaires | 4:0 |
-| -- | -- | -- | -- | -- |
+| --- | --- | --- | --- | --- |
 | route_id | varchar2(3) | 2:2 | Numéro de ligne | 4:2 |
 | direction_id | varchar2(1) | 2:3 | direction 0,1 | 4:3 |
 | stop_code | varchar2(5) | 2:4 | Numéro de l’arrêt | 4:4 |
