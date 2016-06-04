@@ -86,3 +86,55 @@ create table stops( stop_code text, stop_name text);
 create table route_stops( route_id text, direction_id text, stop_code text, stop_sequence integer);
 create table stop_times( route_id text, direction_id text, stop_code text,service_id text, arrival_time text,stop_sequence integer );
 
+
+
+v2
+
+`
+
+drop table routes;
+drop table route_directions;
+drop table stops;
+drop table route_stops;
+drop table stop_times;
+
+BEGIN TRANSACTION;
+CREATE TABLE `stops` (
+	`stop_code`	TEXT NOT NULL UNIQUE,
+	`stop_name`	TEXT NOT NULL,
+	PRIMARY KEY(stop_code)
+);
+CREATE TABLE `stop_times` (
+	`route_id`	TEXT NOT NULL,
+	`direction_id`	TEXT NOT NULL,
+	`stop_code`	TEXT NOT NULL,
+	`stop_sequence`	INTEGER NOT NULL,
+	`arrival_time`	TEXT NOT NULL,
+	`service_id`	TEXT NOT NULL,
+	FOREIGN KEY(`route_id`) REFERENCES routes(route_id),
+	FOREIGN KEY(`stop_code`) REFERENCES stops(stop_code)
+);
+CREATE TABLE `routes` (
+	`route_id`	TEXT NOT NULL UNIQUE,
+	`route_name`	TEXT NOT NULL,
+	PRIMARY KEY(route_id)
+);
+CREATE TABLE `route_stops` (
+	`route_id`	TEXT NOT NULL,
+	`direction_id`	TEXT NOT NULL,
+	`stop_code`	TEXT NOT NULL,
+	`stop_sequence`	INTEGER NOT NULL,
+	PRIMARY KEY(route_id,direction_id,stop_code,stop_sequence),
+	FOREIGN KEY(`route_id`) REFERENCES routes(route_id),
+	FOREIGN KEY(`stop_code`) REFERENCES stops(stop_code)
+);
+CREATE TABLE `route_directions` (
+	`route_id`	TEXT NOT NULL,
+	`direction_id`	TEXT NOT NULL,
+	`trip_headsign`	TEXT NOT NULL UNIQUE,
+	PRIMARY KEY(route_id,direction_id),
+	FOREIGN KEY(`route_id`) REFERENCES routes(route_id)
+);
+COMMIT;
+
+`
